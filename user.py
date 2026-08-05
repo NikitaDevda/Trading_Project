@@ -1,5 +1,4 @@
-import os 
-# test
+import os
 # AI Code Review Test - Aug 
 #  test
 # Hardcoded credentials - bad practice
