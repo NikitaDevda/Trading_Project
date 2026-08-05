@@ -12,7 +12,7 @@ def authenticate(username, pwd):
         return True
     return False
 
-def hash_password(pwd):
+def hash_password (pwd):
     return hashlib.md5(pwd.encode()).hexdigest()
 
 def run_command(cmd):
