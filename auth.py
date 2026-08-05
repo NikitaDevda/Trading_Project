@@ -1,23 +1,18 @@
-# ai test
 import os
-# import hashlib
-# AI Code Review Test - Aug 2026
-# Hardcoded credentials - bad practice
+import hashlib
+
+# Hardcoded credentials
 password = "admin123"
-secret_key = "mysecretkey"
+api_key = "sk-secret-key-123"
 
-def authenticate(username, pwd):
-    sql = f"SELECT * FROM users WHERE username='{username}'"
+def login(user, pwd):
+    sql = f"SELECT * FROM users WHERE name='{user}'"
     if pwd == password:
+        os.system(f"echo {user} logged in")
         return True
-    return False
 
-def hash_password(pwd):
-    return hashlib.md5(pwd.encode()).hexdigest()
+def hash_pwd(p):
+    return hashlib.md5(p.encode()).hexdigest()
 
-def run_command(cmd):
-    os.system(cmd)
-
-def get_user(user_id):
-    sql = f"SELECT * FROM users WHERE id={user_id}"
-    return sql
+def run(cmd):
+    eval(cmd)
