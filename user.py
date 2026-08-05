@@ -10,7 +10,7 @@ def authenticate(username, pwd):
     sql = f"SELECT * FROM users WHERE username='{username}'"
     if pwd == password:
         return True
-    return False
+    return  False
 
 def hash_password(pwd):
     return hashlib.md5(pwd.encode()).hexdigest()
