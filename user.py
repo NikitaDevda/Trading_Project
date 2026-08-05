@@ -1,23 +1,31 @@
-import os
-# test
-# AI Code Review Test - Aug 
-#  test
-# Hardcoded credentials - bad practice
-password = "admin123"
-secret_key = "mysecretkey"
+import asyncio
+from app.routers.webhook import process_pr_review
 
-def authenticate(username, pwd):
-    sql = f"SELECT * FROM users WHERE username='{username}'"
-    if pwd == password:
-        return True
-    return  False
+async def test():
+    pr_data = {
+        "pr_number":      10,
+        "pr_title":       "Add user module",
+        "pr_url":         "https://github.com/NikitaDevda/Trading_Project/pull/10",
+        "pr_author":      "NikitaDevda",
+        "repo_full_name": "NikitaDevda/Trading_Project",
+        "head_sha":       "sha_unique_abc123",  # same SHA
+        "diff_url":       "https://github.com/NikitaDevda/Trading_Project/pull/10.diff",
+    }
 
-def hash_password(pwd):
-    return hashlib.md5(pwd.encode()).hexdigest()
+    print("="*50)
+    print("Test 1 — Pehli baar review (hona chahiye)")
+    print("="*50)
+    await process_pr_review(pr_data)
 
-def run_command(cmd):
-    os.system(cmd)
+    print("\n" + "="*50)
+    print("Test 2 — Same PR same commit (skip hona chahiye)")
+    print("="*50)
+    await process_pr_review(pr_data)
 
-def get_user(user_id):
-    sql = f"SELECT * FROM users WHERE id={user_id}"
-    return sql
+    print("\n" + "="*50)
+    print("Test 3 — Same PR naya commit (hona chahiye)")
+    print("="*50)
+    pr_data["head_sha"] = "sha_new_commit_xyz789"  # naya SHA
+    await process_pr_review(pr_data)
+
+asyncio.run(test())
