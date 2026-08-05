@@ -1,5 +1,5 @@
 import os 
-import hashlib
+
 # AI Code Review Test - Aug 
 #  test
 # Hardcoded credentials - bad practice
