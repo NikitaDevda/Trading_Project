@@ -1,1 +1,2 @@
 trading project
+algo trading 
