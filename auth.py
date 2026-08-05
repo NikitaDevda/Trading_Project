@@ -1,6 +1,6 @@
 # ai test
 import os
-import hashlib
+# import hashlib
 # AI Code Review Test - Aug 2026
 # Hardcoded credentials - bad practice
 password = "admin123"
