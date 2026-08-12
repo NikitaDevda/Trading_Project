@@ -5,6 +5,7 @@ import pandas
 # Hardcoded credentials - bad practice
 password = "admin123"
 secret_key = "mysecretkey"
+are are ye ho gya
 
 def authenticate(username, pwd):
     sql = f"SELECT * FROM users WHERE username='{username}'"
